@@ -1,0 +1,23 @@
+rules:
+  - id: allow_ssh_admin
+    port: 22
+    protocol: tcp
+    source: 10.0.0.0/24
+    action: allow
+    risk: low
+  - id: allow_http_public
+    port: 80
+    protocol: tcp
+    source: 0.0.0.0/0
+    action: allow
+    risk: medium
+  - id: allow_db_public
+    port: 3306
+    protocol: tcp
+    source: 0.0.0.0/0
+    action: allow
+    risk: high
+recommendations:
+  - Restrict database access to internal application subnets only.
+  - Use security groups with least-privilege access.
+  - Monitor public-facing services.
